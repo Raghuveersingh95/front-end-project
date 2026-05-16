@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RV store | Mega Edition 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #ff4d4d; 
+            --bg-gradient: linear-gradient(-45deg, #f1f3f6, #e8ebf2, #f1f3f6, #ffffff);
+            --text: #212121; 
+            --card: rgba(255, 255, 255, 0.9);
+            --shadow: rgba(0,0,0,0.1);
+        }
+        body.dark-mode { 
+            --primary: #b33636; 
+            --bg-gradient: linear-gradient(-45deg, #0f0c29, #302b63, #24243e);
+            --text: #ffffff; 
+            --card: rgba(36, 36, 36, 0.8); 
+            --shadow: rgba(0,0,0,0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        body { background: var(--bg-gradient); background-size: 400% 400%; animation: gradientBG 15s ease infinite; color: var(--text); min-height: 100vh; overflow-x: hidden; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        header { background: var(--primary); padding: 12px 0; color: white; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .header-content { width: 90%; max-width: 1200px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 28px; font-weight: 800; cursor: pointer; font-style: italic; color: white; }
+        .search-bar { flex: 1; margin: 0 40px; }
+        .search-bar input { width: 100%; padding: 10px 15px; border: none; border-radius: 8px; outline: none; background: white; color: #333; }
+        
+        .nav-items { display: flex; align-items: center; gap: 15px; }
+        .theme-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; cursor: pointer; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .login-btn { background: white; color: var(--primary); border: none; padding: 8px 20px; font-weight: bold; cursor: pointer; border-radius: 6px; }
+
+        .cat-nav { background: var(--card); backdrop-filter: blur(10px); display: flex; justify-content: center; gap: 30px; padding: 15px; box-shadow: 0 2px 10px var(--shadow); }
+        .cat-nav div { cursor: pointer; font-size: 14px; font-weight: 500; }
+        .cat-nav div.active { color: var(--primary); border-bottom: 3px solid var(--primary); font-weight: bold; }
+
+        .main-container { width: 90%; max-width: 1200px; margin: 25px auto; }
+        
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .cat-card { background: var(--primary); color: white; padding: 60px 20px; border-radius: 20px; text-align: center; cursor: pointer; font-size: 22px; font-weight: bold; box-shadow: 0 5px 15px var(--shadow); }
+        .cat-card:hover { transform: translateY(-10px) scale(1.05); filter: brightness(1.1); box-shadow: 0 15px 30px var(--shadow); }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        .card { background: var(--card); backdrop-filter: blur(10px); padding: 20px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.3); display: flex; flex-direction: column; cursor: pointer; }
+        .card:hover { transform: translateY(-12px) scale(1.03); box-shadow: 0 20px 40px var(--shadow); border-color: var(--primary); }
+        
+        .img-container { height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; background: white; border-radius: 12px; }
+        .card img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        .price { font-size: 22px; font-weight: bold; color: var(--primary); margin: 8px 0; }
+
+        .btn-group { display: flex; gap: 8px; margin-top: auto; }
+        .add-btn { background: #ff9f00; color: white; border: none; padding: 10px; flex: 1; cursor: pointer; font-weight: bold; border-radius: 6px; }
+        .buy-btn { background: #fb641b; color: white; border: none; padding: 10px; flex: 1; cursor: pointer; font-weight: bold; border-radius: 6px; }
+
+        .help-float { position: fixed; bottom: 30px; right: 30px; background: #333; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3000; font-size: 24px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .chat-window { display: none; position: fixed; bottom: 100px; right: 30px; width: 300px; background: var(--card); border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); z-index: 3001; overflow: hidden; }
+        .chat-header { background: var(--primary); color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; }
+        .chat-body { height: 200px; padding: 10px; overflow-y: auto; font-size: 13px; background: #f9f9f9; color: #333; display: flex; flex-direction: column; gap: 8px; }
+        .chat-msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; }
+        .msg-support { background: #ddd; align-self: flex-start; }
+        .msg-me { background: var(--primary); color: white; align-self: flex-end; }
+        .chat-footer { display: flex; border-top: 1px solid #eee; }
+        .chat-footer input { flex: 1; padding: 10px; border: none; outline: none; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 4000; }
+        .modal-content { background: var(--card); backdrop-filter: blur(15px); width: 360px; margin: 60px auto; border-radius: 20px; padding: 25px; position: relative; text-align: center; }
+        .close { position: absolute; right: 15px; top: 10px; font-size: 26px; cursor: pointer; }
+        .detail-info { text-align: left; background: rgba(0,0,0,0.05); padding: 15px; border-radius: 10px; margin: 15px 0; font-size: 13px; line-height: 1.6; }
+        .cart-item { display: flex; align-items: center; gap: 15px; padding: 10px 0; border-bottom: 1px solid #eee; text-align: left; }
+        .cart-item img { width: 45px; height: 45px; object-fit: contain; background: white; padding: 2px; border-radius: 4px; }
+    </style>
+</head>
+<body onload="showCategories()">
+
+    <header>
+        <div class="header-content">
+            <div class="logo" onclick="showCategories()">RV store<span>.</span></div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search brands like iPhone, Nike, MacBook..." onkeyup="handleSearch()">
+            </div>
+            <div class="nav-items">
+                <button class="theme-btn" onclick="toggleDarkMode()">🌓 Mode</button>
+                <button id="loginBtnTxt" class="login-btn" onclick="openModal('loginModal')">Login</button>
+                <div onclick="openCart()" style="cursor:pointer; position:relative; font-size: 20px;">🛒 <span id="cart-count" style="background:#333; color:white; padding:2px 6px; border-radius:50%; font-size:10px; position:absolute; top:-10px; right:-10px;">0</span></div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="cat-nav">
+        <div id="tab-home" class="active" onclick="showCategories()">Home</div>
+        <div id="tab-Mobile" onclick="filterCategory('Mobile')">Mobiles</div>
+        <div id="tab-Laptop" onclick="filterCategory('Laptop')">Laptops</div>
+        <div id="tab-Camera" onclick="filterCategory('Camera')">Cameras</div>
+        <div id="tab-Fashion" onclick="filterCategory('Fashion')">Fashion</div>
+    </nav>
+
+    <div class="main-container">
+        <h2 id="viewTitle" style="margin-bottom: 20px;">Explore Collection</h2>
+        <div id="categoryContainer" class="category-grid">
+            <div class="cat-card" onclick="filterCategory('Mobile')">Smartphones</div>
+            <div class="cat-card" style="background:#2ecc71" onclick="filterCategory('Laptop')">Laptops</div>
+            <div class="cat-card" style="background:#3498db" onclick="filterCategory('Camera')">Cameras</div>
+            <div class="cat-card" style="background:#f39c12" onclick="filterCategory('Fashion')">Fashion & Shoes</div>
+        </div>
+        <div id="productGrid" class="product-grid" style="display: none;"></div>
+    </div>
+
+    <div class="help-float" onclick="toggleChat()">📞</div>
+    <div id="chatWindow" class="chat-window">
+        <div class="chat-header"><span>RV Support</span><span onclick="toggleChat()" style="cursor:pointer">×</span></div>
+        <div id="chatBody" class="chat-body"><div class="chat-msg msg-support">Namaste! Kaise help karu?</div></div>
+        <div class="chat-footer">
+            <input type="text" id="chatInp" placeholder="Type message...">
+            <button onclick="sendMsg()" style="padding:10px; background:var(--primary); color:white; border:none; cursor:pointer;">Send</button>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('productModal')">×</span><div id="detailView"></div></div></div>
+    
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cartModal')">×</span>
+            <h2>Your Cart</h2>
+            <div id="cartList" style="margin:20px 0;"></div>
+            <h3 id="totalP">Total: ₹0</h3>
+            <button onclick="alert('Order Successful!')" style="width:100%; padding:15px; background:#fb641b; color:white; border:none; margin-top:10px; cursor:pointer; border-radius:10px;">PLACE ORDER</button>
+        </div>
+    </div>
+    
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">×</span>
+            <h2>Sign In</h2>
+            <div id="otpStep1">
+                <input type="text" id="phoneBox" placeholder="Mobile No." style="width:100%; padding:10px; margin:20px 0;">
+                <button onclick="handleOTP()" style="width:100%; padding:10px; background:var(--primary); color:white; border:none; cursor:pointer;">GET OTP</button>
+            </div>
+            <div id="otpStep2" style="display:none;">
+                <p style="font-size:12px; color:gray; margin-bottom:5px;">Hint: Enter 1234</p>
+                <input type="text" id="otpBox" placeholder="Enter OTP" style="width:100%; padding:10px; margin:10px 0; text-align:center;">
+                <button onclick="finalLogin()" style="width:100%; padding:10px; background:var(--primary); color:white; border:none; cursor:pointer;">LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            // Mobiles
+            { id: 1, name: "Samsung S24 Ultra", price: 129999, cat: "Mobile", rate: "4.8", spec: "<b>RAM:</b> 12GB<br><b>Storage:</b> 256GB<br><b>Camera:</b> 200MP AI Pro<br><b>Battery:</b> 5000mAh", img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500" },
+            { id: 2, name: "iPhone 17 Pro", price: 134999, cat: "Mobile", rate: "4.9", spec: "<b>Chip:</b> A19 Bionic<br><b>Display:</b> OLED<br><b>Camera:</b> 48MP Triple", img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=500" },
+            { id: 3, name: "Google Pixel 9 Pro", price: 109999, cat: "Mobile", rate: "4.7", spec: "<b>AI:</b> Gemini Integration<br><b>Camera:</b> 50MP Triple<br><b>OS:</b> Stock Android 15", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500" },
+            // Cameras
+            { id: 4, name: "Canon EOS R100", price: 46990, cat: "Camera", rate: "4.6", spec: "<b>Sensor:</b> 24.1MP CMOS<br><b>Video:</b> 4K HD", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" },
+            { id: 5, name: "Sony Alpha A7 IV", price: 215000, cat: "Camera", rate: "4.9", spec: "<b>Sensor:</b> 33MP Full Frame<br><b>AF:</b> 759 points Real-time", img: "https://images.unsplash.com/photo-1516724562728-afc824a36e84?w=500" },
+            // Laptops
+            { id: 6, name: "MacBook Air M3", price: 114900, cat: "Laptop", rate: "4.8", spec: "<b>CPU:</b> Apple M3 Chip<br><b>Battery:</b> 18 Hours Life<br><b>Display:</b> Liquid Retina", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500" },
+            { id: 7, name: "Dell XPS 13", price: 135000, cat: "Laptop", rate: "4.5", spec: "<b>CPU:</b> Intel i7 13th Gen<br><b>Screen:</b> 4K InfinityEdge<br><b>RAM:</b> 16GB LPDDR5", img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500" },
+            // Fashion
+            { id: 8, name: "Nike Air Jordan 1", price: 15495, cat: "Fashion", rate: "4.9", spec: "<b>Style:</b> High Top Sneakers<br><b>Material:</b> Genuine Leather", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" },
+            { id: 9, name: "Nike Pegasus 41", price: 12500, cat: "Fashion", rate: "4.7", spec: "<b>Type:</b> Running Shoes<br><b>Tech:</b> ReactX Foam", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500" },
+            { id: 10, name: "Slim Fit Blue Jeans", price: 1999, cat: "Fashion", rate: "4.5", spec: "<b>Fabric:</b> Denim Stretch<br><b>Wash:</b> Indigo Blue", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" }
+        ];
+
+        let cart = [];
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function setTab(catName) {
+            document.querySelectorAll('.cat-nav div').forEach(d => d.classList.remove('active'));
+            const tab = document.getElementById('tab-' + (catName || 'home'));
+            if(tab) tab.classList.add('active');
+        }
+
+        function showCategories() {
+            document.getElementById('categoryContainer').style.display = 'grid';
+            document.getElementById('productGrid').style.display = 'none';
+            document.getElementById('viewTitle').innerText = "Explore Collection";
+            document.getElementById('searchInput').value = "";
+            setTab('home');
+        }
+
+        function filterCategory(cat) {
+            const items = products.filter(p => p.cat === cat);
+            renderGrid(items, cat + " Store");
+            setTab(cat);
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if(!query) { showCategories(); return; }
+            const filtered = products.filter(p => p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query));
+            renderGrid(filtered, "Results for: " + query);
+        }
+
+        function renderGrid(items, title) {
+            const grid = document.getElementById('productGrid');
+            document.getElementById('categoryContainer').style.display = 'none';
+            grid.style.display = 'grid';
+            document.getElementById('viewTitle').innerText = title;
+
+            if(items.length === 0) {
+                grid.innerHTML = `<div style="text-align:center; width:100%; grid-column: 1 / -1; padding:50px;">
+                    <h2>Sorry! Product Not Found</h2>
+                    <button onclick="showCategories()" style="padding:10px 20px; background:var(--primary); color:white; border:none; cursor:pointer; margin-top:15px; border-radius:5px;">Back to Home</button>
+                </div>`;
+            } else {
+                grid.innerHTML = items.map(p => `
+                    <div class="card" onclick="showDetails(${p.id})">
+                        <div class="img-container"><img src="${p.img}"></div>
+                        <div style="color:#ff9f00; font-size:12px;">★ ★ ★ ★ ★ <span>(${p.rate})</span></div>
+                        <h4>${p.name}</h4>
+                        <div class="price">₹${p.price.toLocaleString()}</div>
+                        <div class="btn-group">
+                            <button class="add-btn" onclick="event.stopPropagation(); add(${p.id})">Add</button>
+                            <button class="buy-btn" onclick="event.stopPropagation(); alert('Order Success!')">Buy</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showDetails(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('detailView').innerHTML = `
+                <img src="${p.img}" style="width:130px; margin-bottom:10px; background:white; padding:10px; border-radius:10px;">
+                <h3>${p.name}</h3>
+                <div class="detail-info">${p.spec}</div>
+                <div class="price">₹${p.price.toLocaleString()}</div>
+                <button onclick="add(${p.id}); closeModal('productModal')" style="width:100%; padding:12px; background:var(--primary); color:white; border:none; border-radius:10px; cursor:pointer; font-weight:bold;">ADD TO CART</button>
+            `;
+            openModal('productModal');
+        }
+
+        function add(id) { 
+            cart.push(products.find(x => x.id === id)); 
+            document.getElementById('cart-count').innerText = cart.length; 
+        }
+
+        function openCart() {
+            const list = document.getElementById('cartList');
+            list.innerHTML = cart.length === 0 ? "Cart Empty" : cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.img}" style="width:40px; height:40px; object-fit:contain; background:white; padding:2px; border-radius:4px;">
+                    <div style="flex:1"><b>${item.name}</b><br>₹${item.price.toLocaleString()}</div>
+                    <span onclick="removeItem(${index})" style="color:red; cursor:pointer; font-weight:bold; font-size:12px;">Remove</span>
+                </div>
+            `).join('');
+            document.getElementById('totalP').innerText = "Total: ₹" + cart.reduce((s,p)=>s+p.price,0).toLocaleString();
+            openModal('cartModal');
+        }
+
+        // Yeh function cart item delete karke counter ko update karta hai
+        function removeItem(index) {
+            cart.splice(index, 1); 
+            document.getElementById('cart-count').innerText = cart.length; 
+            openCart(); 
+        }
+
+        // OTP wala function
+        function handleOTP() {
+            if(document.getElementById('phoneBox').value.length < 10) return alert("Enter valid number");
+            document.getElementById('otpStep1').style.display = 'none';
+            document.getElementById('otpStep2').style.display = 'block';
+        }
+
+        function finalLogin() {
+            if(document.getElementById('otpBox').value === '1234') {
+                alert("Login Success!");
+                document.getElementById('loginBtnTxt').innerText = "Hi, User";
+                closeModal('loginModal');
+            } else { 
+                alert("Wrong OTP"); 
+            }
+        }
+
+        function sendMsg() {
+            const inp = document.getElementById('chatInp');
+            const body = document.getElementById('chatBody');
+            if(!inp.value) return;
+            body.innerHTML += `<div class="chat-msg msg-me">${inp.value}</div>`;
+            const txt = inp.value.toLowerCase();
+            inp.value = "";
+            body.scrollTop = body.scrollHeight;
+            setTimeout(() => {
+                let reply = "Hum aapki help kar rahe hain!";
+                if(txt.includes("hi") || txt.includes("hello")) reply = "Namaste! RV store mein swagat hai.";
+                body.innerHTML += `<div class="chat-msg msg-support">${reply}</div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 800);
+        }
+
+        function toggleChat() { const c = document.getElementById('chatWindow'); c.style.display = (c.style.display === 'block') ? 'none' : 'block'; }
+        function openModal(id) { document.getElementById(id).style.display = 'block'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    </script>
+</body>
+</html>
